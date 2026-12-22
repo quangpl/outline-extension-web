@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExtLine privacy policy</title>
+<meta name="description" content="How the ExtLine browser extension handles your data.">
+<!-- Generated from PRIVACY.md. Edit that file and keep both in step. -->
+<style>
+:root { color-scheme: light dark; --bg: #f4f6fa; --surface: #fff; --line: #dce2ee; --ink: #0e1626; --muted: #566178; --accent: #1d5fd6; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b101a; --surface: #121a28; --line: #233047; --ink: #e7ecf6; --muted: #8e9bb4; --accent: #6ea3ff; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0; }
+h1 + p { color: var(--muted); margin-top: .5rem; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 .5rem; }
+li { margin: .4rem 0; }
+a { color: var(--accent); }
+code { font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: .925rem; }
+th, td { padding: .7rem .9rem; text-align: left; vertical-align: top; }
+tr + tr td, tbody td { border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+<h1>ExtLine privacy policy</h1>
+<p>Effective 22 December 2026</p>
+<p>ExtLine is a browser extension, with a small helper program, that sends one browser's traffic through a Shadowsocks server you choose. The developer does not run a server for ExtLine and does not receive your data. ExtLine has no account, analytics, telemetry or ads.</p>
+<h2>What ExtLine handles, and why</h2>
+<div class="table"><table>
+<thead>
+<tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Saved?</th></tr>
+</thead>
+<tbody>
+<tr><td>Access keys, including the server address and password, and server names</td><td>To list your servers and connect to them</td><td>Yes, on your device</td></tr>
+<tr><td>For keys that fetch their settings (<code>ssconf://</code> or <code>https://</code>), the web address in the key and the last settings it returned</td><td>To get the current server settings, and to use the last ones if the address cannot be reached</td><td>Yes, on your device</td></tr>
+<tr><td>Sites you add to a list or change with the site switch</td><td>To decide which sites use your server</td><td>Yes, on your device</td></tr>
+<tr><td>Settings, and which server you selected</td><td>To keep your choices</td><td>Yes, on your device</td></tr>
+<tr><td>Connection state: status, start time, last error, open connections, and the amount of data sent and received</td><td>To show the state of your connection</td><td>Yes, on your device</td></tr>
+<tr><td>Helper status: version, Node.js version and operating system type</td><td>To show whether the helper is ready</td><td>Yes, on your device</td></tr>
+<tr><td>Address of the active tab, when you open the popup</td><td>To show the switch for that site. Only the hostname is used, such as <code>example.com</code></td><td>Only if you change the switch</td></tr>
+<tr><td>Clipboard text</td><td>To find an access key, as described below</td><td>Only if it is a key and you add it</td></tr>
+<tr><td>Selected text or a link, when you click &quot;Add to ExtLine&quot; in the right-click menu</td><td>To find an access key and add it</td><td>Only the key</td></tr>
+<tr><td>Your browser traffic that uses the server</td><td>To carry it to and from your server</td><td>No</td></tr>
+</tbody>
+</table></div>
+<p><strong>Clipboard.</strong> When the Add server form opens, ExtLine reads the clipboard once to look for an <code>ss://</code> or <code>ssconf://</code> key. The popup shows this form first if you have no servers. The Paste button reads the clipboard again when you click it. If a key is found, it is placed in the form. Nothing from the clipboard is saved or sent unless you add the key.</p>
+<p><strong>Browsing.</strong> ExtLine does not read page content or keep a log of the sites you visit. To apply your rules, the browser checks the hostname of each request on your device. The helper passes the destination of each proxied connection to your server and does not save it.</p>
+<h2>Where data is stored</h2>
+<p>Saved data is kept in the extension's local storage (<code>storage.local</code>) in your browser profile. ExtLine does not sync it. When ExtLine needs the helper, it passes the server settings to it on the same computer. The helper keeps them in memory and does not write them to disk.</p>
+<h2>Who receives data</h2>
+<ul>
+<li><strong>Your server.</strong> It receives your IP address and the traffic you send through it. Whoever runs the server can see the destinations of that traffic, and can read anything that is not protected by HTTPS or other encryption.</li>
+<li><strong>The address in a key that fetches its settings.</strong> The helper contacts this <code>https://</code> address directly, not through your server, when you add, check or connect to that server. It follows redirects to other <code>https://</code> addresses. These addresses receive your IP address and the helper's name and version.</li>
+<li><strong>Cloudflare, through your server.</strong> A connection test sends a DNS query for <code>example.com</code> to <code>1.1.1.1</code>. It runs when you connect, when you check a server, and after you add a server in the form. Cloudflare sees the request coming from your server, not from your IP address.</li>
+<li><strong>Websites you visit.</strong> Sites that use your server see your server's IP address. Other sites see your normal connection.</li>
+</ul>
+<p>These parties handle data under their own policies. The developer does not receive, sell or share your data.</p>
+<p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+<h2>How long data is kept, and how to delete it</h2>
+<p>Data stays on your device until you delete it.</p>
+<ul>
+<li><strong>Servers:</strong> open the server's menu and choose <strong>Forget</strong>. This deletes its key and name.</li>
+<li><strong>Sites:</strong> remove them from the lists on the <strong>Sites</strong> tab in settings.</li>
+<li><strong>Connection state:</strong> the traffic counters reset when you disconnect. The last start time and last error, which may include a server address, can stay until the next connection or browser restart.</li>
+<li><strong>Everything in the extension:</strong> uninstall ExtLine. The browser then deletes the extension's local storage.</li>
+<li><strong>The helper:</strong> uninstalling the extension does not remove it. In a terminal, go to the folder that contains the helper file and run <code>node extline-helper.mjs uninstall</code>. Then delete the copy you downloaded.</li>
+</ul>
+<p>ExtLine cannot delete data held by your server, the web address in a key, or Cloudflare. Contact them directly.</p>
+<h2>Security</h2>
+<ul>
+<li>Saved data, including access keys, is <strong>not encrypted</strong> by ExtLine. Anyone who can read your browser profile may be able to read your keys.</li>
+<li>Traffic between the helper and your server is encrypted with Shadowsocks. Settings for keys that fetch them are downloaded over HTTPS.</li>
+<li>The helper's proxy listens only on <code>127.0.0.1</code>, so other devices cannot reach it. It has no password, so other programs on your computer could use it while you are connected.</li>
+</ul>
+<h2>Permissions</h2>
+<div class="table"><table>
+<thead>
+<tr><th scope="col">Permission</th><th scope="col">Use</th></tr>
+</thead>
+<tbody>
+<tr><td><code>proxy</code></td><td>Send the sites you choose to the helper while connected. ExtLine clears its proxy setting when you disconnect.</td></tr>
+<tr><td><code>storage</code></td><td>Save the data listed above on your device.</td></tr>
+<tr><td><code>nativeMessaging</code></td><td>Start the helper and exchange messages with it.</td></tr>
+<tr><td><code>privacy</code></td><td>Limit WebRTC while connected, if that setting is on. ExtLine clears its value when you disconnect.</td></tr>
+<tr><td><code>contextMenus</code></td><td>Show &quot;Add to ExtLine&quot; in the right-click menu.</td></tr>
+<tr><td><code>clipboardRead</code></td><td>Look for an access key in the Add server form.</td></tr>
+<tr><td><code>activeTab</code></td><td>Get the current tab's hostname when you open the popup.</td></tr>
+</tbody>
+</table></div>
+<p>The Firefox version also asks for access to all sites. Firefox needs this to let ExtLine choose, for each request, whether to use your server.</p>
+<h2>Children</h2>
+<p>ExtLine is not directed at children. The developer does not collect data from anyone, including children.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted here with a new effective date. If ExtLine starts to handle data differently, users will be told as the Chrome Web Store policies require.</p>
+<h2>Contact</h2>
+<p>For privacy questions, use the support link on ExtLine's Chrome Web Store listing.</p>
+<h2>Disclaimer</h2>
+<p>ExtLine is an independent, unofficial project. It is not affiliated with, endorsed by, or sponsored by the Outline Foundation, Jigsaw, or Google. The Outline name and logo belong to their owners; the name is used here only to describe compatibility with Outline access keys.</p>
+</main>
+</body>
+</html>
